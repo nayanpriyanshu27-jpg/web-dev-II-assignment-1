@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Event Dashboard</title>
+  <style>
+    body{font-family:Arial;background:white;padding:20px}
+    h2{text-align:center}
+    .wrap{display:flex;gap:15px}
+    .box{background:white;padding:15px;width:50%;border-radius:5px}
+    input,textarea,button{width:100%;margin-top:8px;padding:7px}
+    button{background:skyblue;color:#fff;border:0}
+    .card{border:1px wheat;padding:8px;margin-top:8px}
+    .del{background:orange;margin-top:5px}
+  </style>
+</head>
+
+<body>
+
+<h2>Smart Event Dashboard</h2>
+
+<div class="wrap">
+
+  <div class="box">
+    <form id="form">
+      <input id="title" placeholder="Event title" required>
+      <input type="date" id="date" required>
+      <textarea id="desc" placeholder="Description"></textarea>
+      <button>Add Event</button>
+    </form>
+  </div>
+
+  <div class="box">
+    <h3>Events</h3>
+    <div id="list"></div>
+  </div>
+
+</div>
+
+<p id="demo">DOM text here</p>
+<button id="text">Change Text</button>
+<button id="color">Change Color</button>
+
+<script>
+  const form = document.getElementById("form");
+  const list = document.getElementById("list");
+
+  form.onsubmit = function(e){
+    e.preventDefault();
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <b>${title.value}</b>
+      <p>${date.value}</p>
+      <p>${desc.value}</p>
+      <button class="del">Delete</button>
+    `;
+    list.++(card);
+    form.reset();
+  };
+
+  list.onclick = function(e){
+    if(e.target.className === "del"){
+      e.target.parentElement.remove();
+    }
+  };
+
+  text.onclick = () => demo.innerText = "Text changed using JS";
+  color.onclick = () => demo.style.color = "green";
+</script>
+
+</body>
+</html>
